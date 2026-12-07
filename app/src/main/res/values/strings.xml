@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Reina TV</string>
+    <string name="pick_series">Διάλεξε σειρά</string>
+    <string name="loading">Φόρτωση…</string>
+    <string name="episodes_count">%1$d επεισόδια. Διάλεξε επεισόδιο</string>
+    <string name="episode_fmt">Επεισόδιο %1$d</string>
+    <string name="continue_label">Συνέχεια</string>
+    <string name="subs_label">Ελληνικά</string>
+    <string name="err_http">Το link δεν δουλεύει (HTTP %1$d). Μάλλον έληξε, ανανέωσε τη λίστα.</string>
+    <string name="err_generic">Σφάλμα αναπαραγωγής (%1$s)</string>
+    <string name="err_no_episodes">Δεν βρέθηκαν επεισόδια στη λίστα</string>
+</resources>

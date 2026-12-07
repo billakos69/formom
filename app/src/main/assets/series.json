@@ -1,0 +1,13 @@
+{
+  "series": [
+    {
+      "id": "reina",
+      "title": "La Reina del Sur",
+      "note": "Σεζόν 3",
+      "playlist": "playlists/reina.txt",
+      "remoteUrl": "",
+      "subsDir": "subs/reina",
+      "subLang": "el"
+    }
+  ]
+}
