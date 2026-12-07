@@ -37,6 +37,7 @@ class PlayerActivity : AppCompatActivity() {
         const val EXTRA_URLS = "urls"
         const val EXTRA_INDEX = "index"
         const val EXTRA_POSITION = "position"
+        const val EXTRA_SUBS = "subs"
         private const val SEEK_MS = 10_000L
         private const val USER_AGENT =
             "Mozilla/5.0 (Linux; Android 11; TV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
@@ -50,6 +51,7 @@ class PlayerActivity : AppCompatActivity() {
     private lateinit var seriesId: String
     private lateinit var urls: List<String>
     private var subtitles: Map<Int, String> = emptyMap()
+    private var externalSubs = false
     private var subDir = ""
     private var subLang = "el"
     private var startIndex = 0
@@ -83,7 +85,10 @@ class PlayerActivity : AppCompatActivity() {
         urls = list
         subDir = series.subsDir
         subLang = series.subLang
-        subtitles = Library.subtitleMap(this, series)
+        @Suppress("UNCHECKED_CAST", "DEPRECATION")
+        val extSubs = intent.getSerializableExtra(EXTRA_SUBS) as? HashMap<Int, String>
+        externalSubs = extSubs != null
+        subtitles = extSubs ?: Library.subtitleMap(this, series)
         startIndex = intent.getIntExtra(EXTRA_INDEX, 0).coerceIn(0, list.size - 1)
         startPosition = intent.getLongExtra(EXTRA_POSITION, 0L)
 
@@ -158,7 +163,11 @@ class PlayerActivity : AppCompatActivity() {
             )
         val file = subtitles[index + 1]
         if (file != null) {
-            val uri = Uri.parse("asset:///" + Uri.encode("$subDir/$file", "/"))
+            val uri = if (externalSubs) {
+                Uri.parse(file)
+            } else {
+                Uri.parse("asset:///" + Uri.encode("$subDir/$file", "/"))
+            }
             b.setSubtitleConfigurations(
                 listOf(
                     MediaItem.SubtitleConfiguration.Builder(uri)

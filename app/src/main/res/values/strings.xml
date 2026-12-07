@@ -10,4 +10,11 @@
     <string name="err_http">Το link δεν δουλεύει (HTTP %1$d). Μάλλον έληξε, ανανέωσε τη λίστα.</string>
     <string name="err_generic">Σφάλμα αναπαραγωγής (%1$s)</string>
     <string name="err_no_episodes">Δεν βρέθηκαν επεισόδια στη λίστα</string>
+    <string name="pick_folder_hint">Διάλεξε τον φάκελο με τη λίστα (.txt) και τους υπότιτλους (.srt)</string>
+    <string name="change_folder">Αλλαγή φακέλου</string>
+    <string name="use_bundled">Ενσωματωμένη λίστα</string>
+    <string name="folder_info">Φάκελος: %1$s · %2$d επεισόδια. Διάλεξε επεισόδιο</string>
+    <string name="err_no_playlist_file">Δεν βρέθηκε αρχείο λίστας (.txt) με links στον φάκελο. Διάλεξε άλλον φάκελο</string>
+    <string name="err_folder_unreadable">Δεν μπορώ να διαβάσω τον φάκελο. Διάλεξε ξανά</string>
+    <string name="err_no_picker">Η συσκευή δεν έχει επιλογέα φακέλων. Χρησιμοποιώ την ενσωματωμένη λίστα</string>
 </resources>
